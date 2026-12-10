@@ -64,14 +64,21 @@
         .search-btn {
             display: block;
             margin: 20px auto 0;
-            padding: 0;
-            background: none;
-            border: none;
+            padding: 0 6px;
+            font-size: 38px;
+            font-weight: normal;
+            font-family: Impact, "Arial Narrow", sans-serif;
+            letter-spacing: 0;
+            color: #8f3526;
+            background: linear-gradient(to right, #c9b86f 0%, #eadc99 50%, #c9b86f 100%);
+            border: 3px solid #1a1a10;
+            border-radius: 4px;
+            box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.4);
             cursor: pointer;
         }
 
-        .search-btn img {
-            display: block;
+        .search-btn:hover {
+            background: linear-gradient(to right, #b9a95f 0%, #c5b56d 50%, #b9a95f 100%);
         }
 
         .categories {
@@ -82,17 +89,23 @@
         }
 
         .category-btn {
-            padding: 6px 22px;
-            font-size: 13px;
-            font-weight: bold;
+            width: 110px;
+            padding: 8px 0;
+            font-size: 20px;
+            font-weight: normal;
             font-family: Impact, "Arial Narrow", sans-serif;
             letter-spacing: 1px;
             background: linear-gradient(to bottom, #6f8cc0 0%, #2a4686 35%, #1f3a78 50%, #2a4686 65%, #6f8cc0 100%);
             color: #fff;
             border: none;
-            border-radius: 8px;
+            border-radius: 12px;
             box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.4);
             cursor: pointer;
+        }
+
+        .category-btn span {
+            display: inline-block;
+            transform: scaleY(1.35);
         }
 
         .category-btn:hover {
@@ -132,14 +145,14 @@
 
         <div class="search-box">
             <input type="text" id="searchInput" aria-label="Search terms">
-            <button class="search-btn" onclick="handleSearch()"><img src="images/search.png" alt="Search"></button>
+            <button class="search-btn" onclick="handleSearch()">SEARCH</button>
         </div>
 
         <div class="categories">
-            <button class="category-btn" onclick="searchCategory('web')">WEB</button>
-            <button class="category-btn" onclick="searchCategory('images')">IMAGES</button>
-            <button class="category-btn" onclick="searchCategory('video')">VIDEO</button>
-            <button class="category-btn" onclick="searchCategory('news')">NEWS</button>
+            <button class="category-btn" onclick="searchCategory('web')"><span>WEB</span></button>
+            <button class="category-btn" onclick="searchCategory('images')"><span>IMAGES</span></button>
+            <button class="category-btn" onclick="searchCategory('video')"><span>VIDEO</span></button>
+            <button class="category-btn" onclick="searchCategory('news')"><span>NEWS</span></button>
         </div>
 
         <div class="home-link">
