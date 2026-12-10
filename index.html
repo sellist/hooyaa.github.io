@@ -4,8 +4,173 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hooyaa Search</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, serif;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 760px;
+            width: 100%;
+        }
+
+        .logo img {
+            display: block;
+            max-width: 100%;
+            margin: 0 auto 20px;
+        }
+
+        .tagline {
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #000;
+            line-height: 1.3;
+        }
+
+        .search-box {
+            margin: 10px 0 25px;
+        }
+
+        .search-box input {
+            width: 100%;
+            max-width: 420px;
+            padding: 4px 6px;
+            font-size: 12px;
+            font-family: Georgia, serif;
+            color: #555;
+            background-color: #fafafa;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: #999;
+        }
+
+        .search-btn {
+            display: block;
+            margin: 20px auto 0;
+            padding: 0;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .search-btn img {
+            display: block;
+        }
+
+        .categories {
+            display: flex;
+            justify-content: space-between;
+            max-width: 520px;
+            margin: 30px auto;
+        }
+
+        .category-btn {
+            padding: 6px 22px;
+            font-size: 13px;
+            font-weight: bold;
+            font-family: Impact, "Arial Narrow", sans-serif;
+            letter-spacing: 1px;
+            background: linear-gradient(to bottom, #6f8cc0 0%, #2a4686 35%, #1f3a78 50%, #2a4686 65%, #6f8cc0 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+        }
+
+        .category-btn:hover {
+            background: linear-gradient(to bottom, #5f7db3 0%, #233d78 35%, #182f64 50%, #233d78 65%, #5f7db3 100%);
+        }
+
+        .home-link {
+            margin-top: 25px;
+            font-size: 14px;
+        }
+
+        .home-link a {
+            color: #a0403a;
+            text-decoration: underline;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            font-size: 11px;
+        }
+
+        .footer-links a {
+            color: #3a5ac8;
+            text-decoration: underline;
+        }
+    </style>
 </head>
 <body>
-    <h1>hooyaa</h1>
+    <div class="container">
+        <div class="logo">
+            <img src="images/banner.png" alt="Hooyaa Search">
+            <p class="tagline">Your Most Complete Search</p>
+            <p class="tagline">Now Searching Over 4 Billion Sites World Wide</p>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" aria-label="Search terms">
+            <button class="search-btn" onclick="handleSearch()"><img src="images/search.png" alt="Search"></button>
+        </div>
+
+        <div class="categories">
+            <button class="category-btn" onclick="searchCategory('web')">WEB</button>
+            <button class="category-btn" onclick="searchCategory('images')">IMAGES</button>
+            <button class="category-btn" onclick="searchCategory('video')">VIDEO</button>
+            <button class="category-btn" onclick="searchCategory('news')">NEWS</button>
+        </div>
+
+        <div class="home-link">
+            <a href="#">Make Hooyaa.net Your Home Page</a>
+        </div>
+
+        <div class="footer-links">
+            <a href="#">Advanced Search</a>
+            <a href="#">About Us</a>
+            <a href="#">Preferences</a>
+        </div>
+    </div>
+
+    <script>
+        function handleSearch() {
+            const query = document.getElementById('searchInput').value;
+            if (query.trim()) {
+                console.log('Searching for:', query);
+            }
+        }
+
+        function searchCategory(category) {
+            const query = document.getElementById('searchInput').value;
+            console.log('Searching', category + ':', query);
+        }
+
+        document.getElementById('searchInput').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                handleSearch();
+            }
+        });
+    </script>
 </body>
 </html>
